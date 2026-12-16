@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
@@ -227,6 +228,80 @@ func TestTimeout_RestoresHeaders(t *testing.T) {
 		if ct := h.Get("Content-Type"); !strings.HasPrefix(ct, "application/problem+json") {
 			t.Errorf("%s: expected problem+json content type, got %q", id, ct)
 		}
+	}
+}
+
+// TestTimeout_EarlyHintsThenTimeout verifies that an informational 1xx response
+// does not commit the response: the default error handler still sends the 503
+// Problem through the documented middleware stack.
+func TestTimeout_EarlyHintsThenTimeout(t *testing.T) {
+	quiet := LoggerWithConfig(LoggerConfig{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	stacks := []struct {
+		name string
+		mw   []fursy.HandlerFunc
+	}{
+		{"timeout only", []fursy.HandlerFunc{Timeout(testTimeout)}},
+		{"logger + timeout", []fursy.HandlerFunc{quiet, Timeout(testTimeout)}},
+	}
+	for _, st := range stacks {
+		t.Run(st.name, func(t *testing.T) {
+			r := fursy.New()
+			r.Use(st.mw...)
+			r.Handle("GET", "/", func(c *fursy.Context) error {
+				c.Response.WriteHeader(http.StatusEarlyHints)
+				return waitForDeadline(c)
+			})
+			srv := httptest.NewServer(r)
+			defer srv.Close()
+
+			resp, err := srv.Client().Get(srv.URL + "/")
+			if err != nil {
+				t.Fatalf("GET: %v", err)
+			}
+			defer func() { _ = resp.Body.Close() }()
+			body, err := io.ReadAll(resp.Body)
+			if err != nil {
+				t.Fatalf("read body: %v", err)
+			}
+
+			if resp.StatusCode != http.StatusServiceUnavailable {
+				t.Errorf("status = %d, want 503 (body %q)", resp.StatusCode, body)
+			}
+			if ct := resp.Header.Get("Content-Type"); !strings.HasPrefix(ct, "application/problem+json") {
+				t.Errorf("Content-Type = %q, want application/problem+json", ct)
+			}
+			if !strings.Contains(string(body), "Service Unavailable") {
+				t.Errorf("body = %q, want a Service Unavailable Problem", body)
+			}
+		})
+	}
+}
+
+// TestTimeout_EarlyHintsThenFinalResponse verifies that an informational 1xx
+// response followed by a normal response still delivers the final status.
+func TestTimeout_EarlyHintsThenFinalResponse(t *testing.T) {
+	quiet := LoggerWithConfig(LoggerConfig{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	r := fursy.New()
+	r.Use(quiet, Timeout(time.Second))
+	r.Handle("GET", "/", func(c *fursy.Context) error {
+		c.Response.WriteHeader(http.StatusEarlyHints)
+		return c.String(http.StatusOK, "ok")
+	})
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	resp, err := srv.Client().Get(srv.URL + "/")
+	if err != nil {
+		t.Fatalf("GET: %v", err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read body: %v", err)
+	}
+
+	if resp.StatusCode != http.StatusOK || string(body) != "ok" {
+		t.Errorf("got status %d body %q, want 200 \"ok\"", resp.StatusCode, body)
 	}
 }
 

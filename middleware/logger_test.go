@@ -422,6 +422,21 @@ func TestLogResponseWriter(t *testing.T) {
 		}
 	})
 
+	t.Run("early hints does not commit the status", func(t *testing.T) {
+		w := httptest.NewRecorder()
+		lrw := &logResponseWriter{ResponseWriter: w}
+
+		lrw.WriteHeader(http.StatusEarlyHints)
+		if lrw.wroteHeader {
+			t.Fatal("103 Early Hints must not mark the wrapper written")
+		}
+
+		lrw.WriteHeader(http.StatusServiceUnavailable)
+		if lrw.statusCode != http.StatusServiceUnavailable {
+			t.Errorf("expected final status 503, got %d", lrw.statusCode)
+		}
+	})
+
 	t.Run("captures bytes written", func(t *testing.T) {
 		w := httptest.NewRecorder()
 		lrw := &logResponseWriter{ResponseWriter: w}

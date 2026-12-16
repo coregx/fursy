@@ -138,6 +138,11 @@ type cbResponseWriter struct {
 }
 
 func (w *cbResponseWriter) WriteHeader(code int) {
+	// Informational (1xx) statuses other than 101 do not commit the response.
+	if code >= http.StatusContinue && code < http.StatusOK && code != http.StatusSwitchingProtocols {
+		w.ResponseWriter.WriteHeader(code)
+		return
+	}
 	if !w.written {
 		w.statusCode = code
 		w.written = true
