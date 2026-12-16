@@ -11,6 +11,7 @@ import (
 	"errors"
 	"net"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -154,7 +155,7 @@ func defaultTimeoutErrorHandler(_ *fursy.Context, _ error) error {
 // timeoutState is the pooled per-request state of the Timeout middleware.
 type timeoutState struct {
 	writer timeoutResponseWriter
-	// headers is a shallow snapshot of the response headers before the chain ran.
+	// headers is a deep snapshot of the response headers before the chain ran.
 	headers http.Header
 }
 
@@ -165,10 +166,10 @@ var timeoutStatePool = sync.Pool{
 func acquireTimeoutState(res http.ResponseWriter) *timeoutState {
 	st, _ := timeoutStatePool.Get().(*timeoutState)
 	st.writer.ResponseWriter = res
-	// Header.Set/Del replace or remove entries and Header.Add appends past the
-	// snapshot's length, so sharing the value slices is safe.
+	// Clone each value slice: the handler chain may mutate a header value in
+	// place (h[k][0] = ...), which would otherwise leak into the snapshot.
 	for k, v := range res.Header() {
-		st.headers[k] = v
+		st.headers[k] = slices.Clone(v)
 	}
 	return st
 }
@@ -183,7 +184,7 @@ func releaseTimeoutState(st *timeoutState) {
 func (st *timeoutState) restoreHeaders(h http.Header) {
 	clear(h)
 	for k, v := range st.headers {
-		h[k] = v
+		h[k] = slices.Clone(v)
 	}
 }
 
