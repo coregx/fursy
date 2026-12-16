@@ -3,10 +3,10 @@ module example.com/production-boilerplate
 go 1.27
 
 require (
-	github.com/coregx/fursy v0.7.0
+	github.com/coregx/fursy v0.7.1
 	github.com/coregx/fursy/plugins/validator v0.0.0
 	github.com/coregx/stream v0.1.4
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
 	golang.org/x/crypto v0.55.0
 	modernc.org/sqlite v1.40.1
