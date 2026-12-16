@@ -3,13 +3,13 @@ module websocket-chat
 go 1.27
 
 require (
-	github.com/coregx/fursy v0.7.0
+	github.com/coregx/fursy v0.7.1
 	github.com/coregx/fursy/plugins/stream v0.0.0
 	github.com/coregx/stream v0.1.6
 )
 
 require (
-	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 )
 

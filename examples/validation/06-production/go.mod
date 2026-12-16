@@ -7,9 +7,9 @@ replace github.com/coregx/fursy => ../../..
 replace github.com/coregx/fursy/plugins/validator => ../../../plugins/validator
 
 require (
-	github.com/coregx/fursy v0.7.0
+	github.com/coregx/fursy v0.7.1
 	github.com/coregx/fursy/plugins/validator v0.0.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 )
 
 require (

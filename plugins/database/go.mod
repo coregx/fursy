@@ -3,7 +3,7 @@ module github.com/coregx/fursy/plugins/database
 go 1.27
 
 require (
-	github.com/coregx/fursy v0.7.0
+	github.com/coregx/fursy v0.7.1
 	modernc.org/sqlite v1.58.0
 )
 
