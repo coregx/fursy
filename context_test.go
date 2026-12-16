@@ -810,6 +810,60 @@ func TestContext_RoutePattern(t *testing.T) {
 	}
 }
 
+// recordingResponseWriter captures every WriteHeader call, including 1xx,
+// which httptest.ResponseRecorder does not support.
+type recordingResponseWriter struct {
+	header http.Header
+	codes  []int
+}
+
+func (w *recordingResponseWriter) Header() http.Header {
+	if w.header == nil {
+		w.header = make(http.Header)
+	}
+	return w.header
+}
+
+func (w *recordingResponseWriter) Write(b []byte) (int, error) { return len(b), nil }
+
+func (w *recordingResponseWriter) WriteHeader(code int) { w.codes = append(w.codes, code) }
+
+// TestResponseWriter_InformationalStatus verifies that 1xx informational
+// responses other than 101 do not commit the response, while 101 and final
+// statuses do.
+func TestResponseWriter_InformationalStatus(t *testing.T) {
+	t.Run("103 does not commit", func(t *testing.T) {
+		rec := &recordingResponseWriter{}
+		rw := &responseWriter{ResponseWriter: rec}
+
+		rw.WriteHeader(http.StatusEarlyHints)
+		if rw.written {
+			t.Fatal("103 Early Hints must not mark the response written")
+		}
+		if len(rec.codes) != 1 || rec.codes[0] != http.StatusEarlyHints {
+			t.Errorf("underlying codes = %v, want [103]", rec.codes)
+		}
+
+		rw.WriteHeader(http.StatusServiceUnavailable)
+		if !rw.written {
+			t.Error("final 503 must mark the response written")
+		}
+		if len(rec.codes) != 2 || rec.codes[1] != http.StatusServiceUnavailable {
+			t.Errorf("underlying codes = %v, want [103 503]", rec.codes)
+		}
+	})
+
+	t.Run("101 commits", func(t *testing.T) {
+		rec := &recordingResponseWriter{}
+		rw := &responseWriter{ResponseWriter: rec}
+
+		rw.WriteHeader(http.StatusSwitchingProtocols)
+		if !rw.written {
+			t.Error("101 Switching Protocols must mark the response written")
+		}
+	})
+}
+
 // TestResponseWriter_Hijack verifies that the responseWriter wrapper implements
 // http.Hijacker, required for WebSocket upgrades via the stream plugin.
 func TestResponseWriter_Hijack(t *testing.T) {

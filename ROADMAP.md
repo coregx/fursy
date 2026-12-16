@@ -3,7 +3,7 @@
 > **Strategic Advantage**: Modern Go 1.27+ features + proven routing patterns!
 > **Approach**: Combine best practices from httprouter, Gin, Echo with type-safe generics
 
-**Last Updated**: 2026-11-11 | **Current Version**: v0.7.0 (see CHANGELOG.md) | **Phase**: Phase 4 In Progress (Ecosystem) | **Target**: v1.0.0 LTS (TBD, after full API stabilization)
+**Last Updated**: 2026-12-16 | **Current Version**: v0.7.1 (see CHANGELOG.md) | **Phase**: Phase 4 In Progress (Ecosystem) | **Target**: v1.0.0 LTS (TBD, after full API stabilization)
 
 ---
 
@@ -70,7 +70,7 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 - **Circuit Breaker** (95.5% coverage, zero deps, production-ready)
 - **Graceful Shutdown** (100% core methods, Kubernetes-ready)
 - **Context Pooling** (1 alloc/op, ~10M req/s throughput)
-- **Performance benchmarks** (PERFORMANCE.md with 19 benchmarks)
+- **Performance benchmarks** (docs/PERFORMANCE.md with 19 benchmarks)
 
 **Performance Metrics** (Phase 3):
 - Static routes: <100 ns/op, 0 alloc/op ✅
@@ -123,7 +123,7 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 - 0.y.0 = new features, 0.y.z = bug fixes
 - Avoids v2.0.0 (requires new Go module path)
 
-**See**: `.claude/STATUS.md` and `docs/dev/04_IMPLEMENTATION_PLAN.md` for complete details
+**See**: [CHANGELOG.md](CHANGELOG.md) for released changes and [llms.txt](llms.txt) for the current repository state
 
 ---
 
@@ -160,9 +160,9 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 - ✅ Cross-platform (Linux, macOS, Windows)
 
 **Documentation**:
-- ✅ PERFORMANCE.md (19 benchmarks, optimization details)
+- ✅ docs/PERFORMANCE.md (19 benchmarks, optimization details)
 - ✅ CONTRIBUTING.md (git-flow workflow)
-- ✅ RELEASE_GUIDE.md (release process)
+- ✅ CHANGELOG.md (release history)
 - ✅ SECURITY.md (security best practices)
 
 **History**: See [CHANGELOG.md](CHANGELOG.md) for complete release history
@@ -372,13 +372,13 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 **fursy Documentation**:
 - README.md - Project overview
 - CONTRIBUTING.md - How to contribute
-- PERFORMANCE.md - Benchmark results
-- RELEASE_GUIDE.md - Release process
+- docs/PERFORMANCE.md - Benchmark report
+- CHANGELOG.md - Release history
 - SECURITY.md - Security best practices
 
 **Development**:
-- .claude/STATUS.md - Current project status
-- docs/dev/ - Development documentation
+- llms.txt - Detailed guide for AI agents
+- AGENTS.md - Short entry point for AI agents
 - examples/ - Usage examples
 
 **Inspiration & References**:
@@ -401,7 +401,7 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 - README.md - Overview and quick start
 - examples/ - Working code examples
 - CHANGELOG.md - Release history
-- .claude/STATUS.md - Current development status
+- llms.txt - Detailed project guide
 
 **Feedback**:
 - GitHub Issues - Bug reports and feature requests
@@ -472,5 +472,5 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 
 ---
 
-*Version 1.3 (Updated 2026-11-11)*
-*Current: v0.7.0 (see CHANGELOG.md) | Phase: Phase 4 In Progress ✅ | Next: feature-driven releases | Target: v1.0.0 LTS (TBD, after API stabilization)*
+*Version 1.3 (Updated 2026-12-16)*
+*Current: v0.7.1 (see CHANGELOG.md) | Phase: Phase 4 In Progress ✅ | Next: feature-driven releases | Target: v1.0.0 LTS (TBD, after API stabilization)*

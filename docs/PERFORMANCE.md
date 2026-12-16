@@ -5,6 +5,8 @@
 > **Go Version**: 1.27.1
 > **Benchmark Duration**: default (1s+ per test, 3-5 runs)
 
+> **Historical snapshot** — the figures below were measured for v0.5.0 on Go 1.27.1 (2026-09-10). Current measured values and their producing commands live in `README.md` and `llms.txt` (§ Measured Repository State).
+
 ---
 
 ## Key Metrics

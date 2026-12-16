@@ -270,8 +270,14 @@ type metricsResponseWriter struct {
 	wroteHeader  bool
 }
 
-// WriteHeader captures the status code and calls the underlying WriteHeader.
+// WriteHeader captures the final status code and calls the underlying
+// WriteHeader. Informational (1xx) statuses other than 101 Switching
+// Protocols are forwarded without being recorded as the response status.
 func (w *metricsResponseWriter) WriteHeader(code int) {
+	if code >= http.StatusContinue && code < http.StatusOK && code != http.StatusSwitchingProtocols {
+		w.ResponseWriter.WriteHeader(code)
+		return
+	}
 	if !w.wroteHeader {
 		w.statusCode = code
 		w.wroteHeader = true

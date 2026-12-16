@@ -949,3 +949,20 @@ func TestCbResponseWriter_Unwrap(t *testing.T) {
 		t.Error("Unwrap should return the original ResponseWriter")
 	}
 }
+
+// TestCbResponseWriter_EarlyHintsNotCommitted verifies that informational 1xx
+// responses do not commit the wrapper or become the recorded status.
+func TestCbResponseWriter_EarlyHintsNotCommitted(t *testing.T) {
+	w := httptest.NewRecorder()
+	cbrw := &cbResponseWriter{ResponseWriter: w}
+
+	cbrw.WriteHeader(http.StatusEarlyHints)
+	if cbrw.written || cbrw.Status() != 0 {
+		t.Fatalf("103 must not commit: written=%v status=%d", cbrw.written, cbrw.Status())
+	}
+
+	cbrw.WriteHeader(http.StatusServiceUnavailable)
+	if !cbrw.written || cbrw.Status() != http.StatusServiceUnavailable {
+		t.Errorf("final state: written=%v status=%d, want committed 503", cbrw.written, cbrw.Status())
+	}
+}

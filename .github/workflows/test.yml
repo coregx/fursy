@@ -177,7 +177,8 @@ jobs:
 
   # Informational: not in the gate, so a new CVE with no fixed version does not block
   # unrelated PRs. The action installs govulncheck @latest on purpose: the vulnerability
-  # data must be current. Releases are protected by the blocking govulncheck in release.yml.
+  # data must be current. There is no release workflow; the release procedure runs
+  # govulncheck ./... manually before tagging.
   govulncheck:
     name: Vulnerability Check
     runs-on: ubuntu-latest

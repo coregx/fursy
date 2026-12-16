@@ -7,11 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Planned
+- ozzo-routing compatibility layer (lowercase `Get`/`Post` methods) — deferred, see ADR-001
+
+## [0.7.1] - 2026-12-16
+
 ### Added
 - **Timeout middleware** — `middleware.Timeout(d)` and `middleware.TimeoutWithConfig(cfg)` attach a deadline to `c.Request.Context()` and return a 503 RFC 9457 Problem when the handler fails with the deadline error before writing a response (handler-set headers are discarded). Cooperative (no extra goroutine, safe with pooled `Context`); supports `Skipper`, custom `ErrorHandler`, and the `ErrRequestTimeout` cancellation cause
 
-### Planned
-- ozzo-routing compatibility layer (lowercase `Get`/`Post` methods) — deferred, see ADR-001
+### Changed
+- **`golang-jwt/jwt/v5` v5.3.1 → v5.4.0** — dependency update; token validation is stricter: CR/LF in any token segment is rejected (RFC 7515), `MapClaims` treats `exp: 0` as expired instead of missing, an invalid-type `aud` in `MapClaims` returns `ErrInvalidType`, and expiration errors include the elapsed time. Tokens that relied on the old leniency (for example `exp: 0` meaning "no expiry") are now rejected; use a future `exp` value. Omitting `exp` is supported only when `JWTConfig.RequireExpiration` is explicitly false
+- **Example 10 (production boilerplate)** — now uses type-safe generic handlers and tag validation, and wires `CORS_ORIGINS` into the CORS middleware ([#33], [#40], contributed by [@hashi-divyansh](https://github.com/hashi-divyansh))
+
+### Fixed
+- **Informational `1xx` responses no longer commit the response** — `103 Early Hints` (any 1xx except `101 Switching Protocols`) is forwarded without marking the response written, so a following final status or the error handler's response (for example the `Timeout` middleware's 503) is still sent. The same rule applies to the Logger, CircuitBreaker, Timeout and OpenTelemetry response-writer wrappers
+- **Timeout discards in-place header mutations on timeout** — the header snapshot deep-copies value slices, so a handler chain that mutates a header value in place (`c.Response.Header()["X-K"][0] = ...`) no longer changes the restored 503 headers
+
+[#33]: https://github.com/coregx/fursy/pull/33
+[#40]: https://github.com/coregx/fursy/pull/40
 
 ## [0.7.0] - 2026-10-09
 

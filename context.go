@@ -59,8 +59,14 @@ type responseWriter struct {
 	written bool
 }
 
-// WriteHeader marks the response as written and delegates to the underlying writer.
+// WriteHeader delegates to the underlying writer. Informational (1xx) statuses
+// other than 101 Switching Protocols do not commit the response: a final
+// status, including the router's error-handler Problem, can still follow.
 func (w *responseWriter) WriteHeader(code int) {
+	if code >= http.StatusContinue && code < http.StatusOK && code != http.StatusSwitchingProtocols {
+		w.ResponseWriter.WriteHeader(code)
+		return
+	}
 	w.written = true
 	w.ResponseWriter.WriteHeader(code)
 }
