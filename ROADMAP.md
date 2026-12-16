@@ -3,7 +3,7 @@
 > **Strategic Advantage**: Modern Go 1.27+ features + proven routing patterns!
 > **Approach**: Combine best practices from httprouter, Gin, Echo with type-safe generics
 
-**Last Updated**: 2026-11-11 | **Current Version**: v0.7.0 (see CHANGELOG.md) | **Phase**: Phase 4 In Progress (Ecosystem) | **Target**: v1.0.0 LTS (TBD, after full API stabilization)
+**Last Updated**: 2026-12-16 | **Current Version**: v0.7.1 (see CHANGELOG.md) | **Phase**: Phase 4 In Progress (Ecosystem) | **Target**: v1.0.0 LTS (TBD, after full API stabilization)
 
 ---
 
@@ -472,5 +472,5 @@ v1.0.0 LTS → Long-term support (Q3 2026)
 
 ---
 
-*Version 1.3 (Updated 2026-11-11)*
-*Current: v0.7.0 (see CHANGELOG.md) | Phase: Phase 4 In Progress ✅ | Next: feature-driven releases | Target: v1.0.0 LTS (TBD, after API stabilization)*
+*Version 1.3 (Updated 2026-12-16)*
+*Current: v0.7.1 (see CHANGELOG.md) | Phase: Phase 4 In Progress ✅ | Next: feature-driven releases | Target: v1.0.0 LTS (TBD, after API stabilization)*

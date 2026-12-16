@@ -7,11 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Planned
+- ozzo-routing compatibility layer (lowercase `Get`/`Post` methods) — deferred, see ADR-001
+
+## [0.7.1] - 2026-12-16
+
 ### Added
 - **Timeout middleware** — `middleware.Timeout(d)` and `middleware.TimeoutWithConfig(cfg)` attach a deadline to `c.Request.Context()` and return a 503 RFC 9457 Problem when the handler fails with the deadline error before writing a response (handler-set headers are discarded). Cooperative (no extra goroutine, safe with pooled `Context`); supports `Skipper`, custom `ErrorHandler`, and the `ErrRequestTimeout` cancellation cause
 
-### Planned
-- ozzo-routing compatibility layer (lowercase `Get`/`Post` methods) — deferred, see ADR-001
+### Changed
+- **`golang-jwt/jwt/v5` v5.3.1 → v5.4.0** — dependency update
+- **Example 10 (production boilerplate)** — now uses type-safe generic handlers and tag validation, and wires `CORS_ORIGINS` into the CORS middleware ([#33], [#40], contributed by [@hashi-divyansh](https://github.com/hashi-divyansh))
+
+[#33]: https://github.com/coregx/fursy/pull/33
+[#40]: https://github.com/coregx/fursy/pull/40
 
 ## [0.7.0] - 2026-10-09
 

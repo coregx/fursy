@@ -361,15 +361,11 @@ func BenchmarkRouter_StaticRoute(b *testing.B) {
 
 ## Performance Benchmarking
 
-FURSY prioritizes performance. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for:
-- Current benchmark results
-- Performance optimization techniques
-- Comparison with other routers
+FURSY prioritizes performance. For the current measured figures and the commands that produce them, see [README.md](README.md) (measured example) and [llms.txt](llms.txt) (§ Measured Repository State). [docs/PERFORMANCE.md](docs/PERFORMANCE.md) is a deeper dated report (v0.5.0, Go 1.27.1).
 
-**Current metrics** (v0.4.0):
-- Static routes: <100 ns/op, 0 alloc/op
-- Parametric routes: 326 ns/op, 1 alloc/op
-- Coverage: 94.6%
+**Current metrics** (v0.7.1):
+- Static and parametric routes: sub-microsecond, 0 B/op, 0 allocs/op
+- Coverage: 93.7% total (root 94.0%, middleware 95.6%)
 
 ## License
 
