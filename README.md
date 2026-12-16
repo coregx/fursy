@@ -432,7 +432,7 @@ router.Use(middleware.CircuitBreakerWithConfig(middleware.CircuitBreakerConfig{
 - ✅ Custom error handler
 - ✅ Thread-safe (concurrent request handling)
 
-**Coverage**: 92.8%
+**Coverage**: 93.5%
 **Dependencies**: Zero (stdlib only)
 
 #### Timeout
@@ -513,7 +513,7 @@ uploads := router.Group("/uploads", middleware.Timeout(5*time.Minute))
 | **Security Headers** | ✅ OWASP 2025 | ❌ | 🔧 Plugin | ✅ Basic |
 | **Circuit Breaker** | ✅ Zero deps | ❌ | ❌ | ❌ |
 | **Timeout** | ✅ RFC 9457 (context-based) | 🔧 Plugin | ✅ Built-in | ✅ Built-in |
-| **Test Coverage** | **93.7%** | ? | ? | ? |
+| **Test Coverage** | **93.8%** | ? | ? | ? |
 | **Dependencies** | **Core: 0, JWT: 1, RateLimit: 1** | Multiple | Multiple | Multiple |
 
 **Legend**:

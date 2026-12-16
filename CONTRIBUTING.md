@@ -365,7 +365,7 @@ FURSY prioritizes performance. For the current measured figures and the commands
 
 **Current metrics** (v0.7.1):
 - Static and parametric routes: sub-microsecond, 0 B/op, 0 allocs/op
-- Coverage: 93.7% total (root 94.0%, middleware 95.6%)
+- Coverage: 93.8% total (root 94.0%, middleware 95.7%)
 
 ## License
 

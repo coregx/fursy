@@ -84,12 +84,12 @@ go test -cover ./...
 | `github.com/coregx/fursy/internal/binding` | 93.5% |
 | `github.com/coregx/fursy/internal/negotiate` | 88.0% |
 | `github.com/coregx/fursy/internal/radix` | 89.0% |
-| `github.com/coregx/fursy/middleware` | 95.6% |
+| `github.com/coregx/fursy/middleware` | 95.7% |
 
 Top-level test functions and benchmark/fuzz counts for the root module (plugins and examples are separate modules and are not included):
 
 ```bash
-go test -list '^Test' ./... | grep -c '^Test'   # 501
+go test -list '^Test' ./... | grep -c '^Test'   # 506
 grep -rh '^func Benchmark' --include='*_test.go' . | wc -l   # 22
 grep -rh '^func Fuzz' --include='*_test.go' . | wc -l        # 2
 ```
